@@ -1,0 +1,8 @@
+timeout_s: 30
+data-url: ""
+url_elpriser_idag: "https://api.elprisernaidag.se/v1/"
+url_elpriser_idag_bolag: "https://api.elprisernaidag.se/v1/elnatsavgifter"
+el-distributor_slug: "e-on-energidistribution-ab-syd-mellersta"
+file-storage-path: "$HOME/.local/svepriser/file-storage/"
+file-name: "svepriser_data.csv"
+update-interval_h: 24
