@@ -8,6 +8,7 @@ from pathlib import Path
 from tabnanny import verbose
 
 from svepriser_pkg.url_handler import URLHandler, ElpriserRegion
+from svepriser_pkg.consumption_calculator import ConsumptionCalculator
 
 EXIT_NO_LOGGER = -11
 EXIT_NO_CONFIG = -12
@@ -78,7 +79,21 @@ class MainApplication:
         region = ElpriserRegion.SE4
         summary = parser.get_summary(region)
 
-        print(f"Date: {summary.date} — {summary.area}")
+        device_power = self.__config.get_cli_arg("device_power")
+        device_time = self.__config.get_cli_arg("device_time")
+
+        if device_power and device_time is not None:
+            consumption_calculator = ConsumptionCalculator(device_power)
+            device_energy_cost_h = consumption_calculator.device_energy_cost_h(
+                device_time, parser.get_average_price_ore_kwh(region)
+            )
+            print(
+                f"Estimated device energy cost for {device_time} hours: "
+                f"{device_energy_cost_h:.2f} öre [{device_energy_cost_h/100:.2f} kr]"
+            )
+            exit(EXIT_SUCCESS)
+
+
         print(
             f"Minimum: {parser.get_minimum(region).start} "
             f"{parser.get_minimum(region).price_ore_kwh:.2f} {summary.unit}"
