@@ -16,6 +16,8 @@ def main() -> None:
     arg_parser.add_argument('--daemon',  required=False,  action='store_true', help='Continuously run in daemon mode. Will keep fetching and storing data at regular intervals.')
     arg_parser.add_argument('--conf',   required=False, type= str, action='store', help='Path to custom configuration file to be used')
     arg_parser.add_argument('--storage-file', required=False, type=str, action='store', help='Path to the storage file for fetched data')
+    arg_parser.add_argument('--device-power', required=False, type=float, action='store', help='Device power consumption in W')
+    arg_parser.add_argument('--device-time', required=False, type=float, action='store', help='Device usage time in hours')
     
     app_args = arg_parser.parse_args()
 
@@ -25,7 +27,9 @@ def main() -> None:
         daemon=app_args.daemon,
         conf=app_args.conf,
         reference_customer=app_args.reference_customer,
-        storage_file=app_args.storage_file
+        storage_file=app_args.storage_file,
+        device_power=app_args.device_power,
+        device_time=app_args.device_time
     )
 
     app_config = Config(cli_args=cli_args)
