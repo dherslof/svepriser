@@ -130,6 +130,7 @@ def test_run_estimates_device_energy_cost_in_ore(tmp_path, capsys):
     )
     assert exit_info.value.code == 0
     assert (
-        f"Estimated device energy cost for 2.0 hours: {expected_cost:.2f} ore"
+        f"Estimated device energy cost for 2.0 hours: {expected_cost:.2f} öre "
+        f"[{expected_cost / 100:.2f} kr]"
         in capsys.readouterr().out
     )
